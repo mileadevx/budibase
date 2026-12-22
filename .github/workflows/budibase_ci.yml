@@ -30,7 +30,7 @@ env:
 
 jobs:
   install-deps:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: ${{ github.workflow }}-install-deps-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
@@ -66,7 +66,7 @@ jobs:
           key: ${{ runner.os }}-node22-hoisted-node-modules-${{ hashFiles('yarn.lock') }}
 
   lint:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: ${{ github.workflow }}-lint-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
@@ -90,7 +90,7 @@ jobs:
       - run: yarn lint
 
   litellm-version-sync:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: ${{ github.workflow }}-litellm-version-sync-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
@@ -107,7 +107,7 @@ jobs:
         run: yarn check:litellm-version
 
   build:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: ${{ github.workflow }}-build-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
@@ -151,7 +151,7 @@ jobs:
           fi
 
   missing-deps:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: ${{ github.workflow }}-missing-deps-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
@@ -178,7 +178,7 @@ jobs:
         run: yarn check:missing-deps
 
   helm-lint:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: ${{ github.workflow }}-helm-lint-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
@@ -191,7 +191,7 @@ jobs:
       - run: cd charts/budibase && helm lint .
 
   test-libraries:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: ${{ github.workflow }}-test-libraries-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
@@ -242,7 +242,7 @@ jobs:
 
   compute-affected-jobs:
     name: Compute affected jobs
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: ${{ github.workflow }}-compute-affected-jobs-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
@@ -318,7 +318,7 @@ jobs:
           echo "run_server_tests=$RUN_SERVER_TESTS"
 
   test-worker:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: ${{ github.workflow }}-test-worker-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
@@ -355,7 +355,7 @@ jobs:
           yarn test --reporters=default --reporters=github-actions
 
   test-server:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: ${{ github.workflow }}-test-server-${{ matrix.datasource }}-${{ matrix.shard_index }}-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
@@ -510,7 +510,7 @@ jobs:
           yarn test --filter $FILTER --reporters=default --reporters=github-actions $SHARD_ARG
 
   check-lockfile:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: ${{ github.workflow }}-check-lockfile-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
@@ -543,7 +543,7 @@ jobs:
           fi
 
   check-openapi-specs:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: ${{ github.workflow }}-check-openapi-specs-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
@@ -580,7 +580,7 @@ jobs:
           fi
 
   build-database-image:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: ${{ github.workflow }}-build-database-image-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
@@ -602,7 +602,7 @@ jobs:
           cache-to: type=gha,mode=max
 
   check-client-build-size:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: ${{ github.workflow }}-check-client-build-size-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
