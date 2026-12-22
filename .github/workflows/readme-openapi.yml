@@ -7,7 +7,7 @@ on:
 
 jobs:
   rdme-openapi:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Check out repo
         uses: actions/checkout@v3
