@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   CLAssistant:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: CLA already enforced on PR
         run: echo "CLA is enforced on pull_request_target; passing merge_group status."

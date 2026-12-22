@@ -21,7 +21,7 @@ on:
 
 jobs:
   tag-release:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       version: ${{ steps.tag-release.outputs.version }}
 
@@ -53,7 +53,7 @@ jobs:
 
   build-and-push:
     needs: [tag-release]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - uses: actions/checkout@v4
