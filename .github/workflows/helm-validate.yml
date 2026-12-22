@@ -7,7 +7,7 @@ on:
 
 jobs:
   helm-lint:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -23,7 +23,7 @@ jobs:
         run: helm lint charts/budibase
 
   helm-unittest:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -43,7 +43,7 @@ jobs:
         run: helm unittest charts/budibase
 
   chart-testing:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -74,7 +74,7 @@ jobs:
         run: ct lint --config ct.yaml
 
   kubeconform:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     strategy:
       matrix:
         k8s_version:
@@ -110,7 +110,7 @@ jobs:
             -output text
 
   kubeval:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v6
