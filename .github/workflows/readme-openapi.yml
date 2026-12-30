@@ -7,7 +7,7 @@ on:
 
 jobs:
   rdme-openapi:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Check out repo
         uses: actions/checkout@v3

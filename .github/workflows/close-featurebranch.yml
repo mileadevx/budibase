@@ -15,7 +15,7 @@ jobs:
     if: |
       (github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'feature-branch')) ||
        github.event.label.name == 'feature-branch'
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: passeidireto/trigger-external-workflow-action@main

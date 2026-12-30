@@ -19,7 +19,7 @@ jobs:
         contains(github.event.pull_request.labels.*.name, 'feature-branch-business') ||
         contains(github.event.pull_request.labels.*.name, 'feature-branch-enterprise')
       )
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     env:
       PAYLOAD_BRANCH: ${{ github.head_ref }}
       PAYLOAD_PR_NUMBER: ${{ github.event.pull_request.number }}

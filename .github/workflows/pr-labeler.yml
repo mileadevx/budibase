@@ -10,7 +10,7 @@ on:
 
 jobs:
   size-labeler:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: codelytv/pr-size-labeler@v1
         with:
